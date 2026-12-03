@@ -84,6 +84,7 @@ class KvCacheGrowing(Scene):
             self.play(LaggedStart(*[GrowFromEdge(b, LEFT) for b in bars], lag_ratio=0.08),
                       run_time=0.25)
             self.play(GrowArrow(arrow), FadeIn(o), FadeIn(ol), run_time=0.2)
+            self.wait(0.8)                       # hold o_t long enough to read
             self.play(FadeOut(VGroup(q_grp, bars, o, ol, arrow)), run_time=0.15)
 
         self.wait(0.4)

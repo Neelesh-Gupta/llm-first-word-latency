@@ -42,7 +42,7 @@ A chatbot waits for a moment, then writes its answer quickly. This project is a 
 
 ![Decode adds one row to the KV cache at each step](results/kv-cache-growing.gif)
 
-*Blue rows come from the prompt and orange rows come from new tokens. At each step one row is added to the K cache and one to the V cache, and the new token's query q_t moves down the K rows. The yellow bars show how much each saved row counts. The output o_t appears on the right for about 0.2 seconds. This is an illustration with made-up weights.*
+*Blue rows come from the prompt and orange rows come from new tokens. At each step one row is added to the K cache and one to the V cache, and the new token's query q_t moves down the K rows. The yellow bars show how much each saved row counts. The output o_t appears on the right for about one second. This is an illustration with made-up weights.*
 
 ## What each part of the code does
 
