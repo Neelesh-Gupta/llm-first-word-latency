@@ -1,0 +1,29 @@
+flowchart TB
+    subgraph STD["Standard model: TTFT the user sees ≈ queue + 0.56 s"]
+        direction LR
+        A1["Queue"] --> A2["Prefill: 4,000 prompt tokens<br/>≈ 0.56 s"]
+        A2 ==> A3["★ first token"]
+        A3 -- "21 ms" --> A4["token 2"]
+        A4 -- "21 ms" --> A5["token 3"]
+        A5 -- "21 ms" --> A6["…"]
+    end
+    subgraph RSN["Reasoning model: TTFT the user sees ≈ queue + 0.56 s + 31 s"]
+        direction LR
+        B1["Queue"] --> B2["Prefill<br/>≈ 0.56 s"]
+        B2 --> B3["Hidden reasoning<br/>1,500 tokens × 21 ms ≈ 31 s<br/>not shown to user"]
+        B3 ==> B4["★ first visible token"]
+        B4 -- "21 ms" --> B5["token 2"]
+        B5 -- "21 ms" --> B6["…"]
+    end
+    STD ~~~ RSN
+
+    classDef prefill fill:#a5d8ff,stroke:#1971c2,color:#1a1a1a
+    classDef decode fill:#ffe8cc,stroke:#d9480f,color:#1a1a1a
+    classDef hidden fill:#e9ecef,stroke:#868e96,color:#1a1a1a,stroke-dasharray:6 4
+    classDef queue fill:#fff4e6,stroke:#e67700,color:#1a1a1a
+    classDef first fill:#ffd8a8,stroke:#d9480f,color:#1a1a1a,stroke-width:3px
+    class A2,B2 prefill
+    class A4,A5,A6,B5,B6 decode
+    class A3,B4 first
+    class B3 hidden
+    class A1,B1 queue

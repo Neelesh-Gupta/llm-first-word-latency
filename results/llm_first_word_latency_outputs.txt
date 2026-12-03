@@ -1,0 +1,51 @@
+== part 1
+numpy 2.3.3 | matplotlib 3.10.8
+H100 SXM: 989 TFLOP/s peak, 500 assumed effective, 3.35 TB/s
+Every result below is calculated from these numbers. Nothing is timed on a GPU.
+
+== part 2
+70B, 4,000-token prompt
+  linear layers  5.60e+14 FLOPs
+  attention      2.10e+13 FLOPs = 3.7% of the linear layers, 3.6% of the total
+  decode step    1.40e+11 FLOPs, so prefill does 4,000x the work
+  attention catches up at 106,812 tokens, or 53,406 if the masked half is computed too
+
+== part 3
+ridge point: 295 FLOP/byte at peak speed, 149 at the assumed effective speed
+decode : 1 FLOP/byte -> at most 3.35 TFLOP/s = 0.34% of peak
+prefill: 4,000 FLOP/byte -> capped at 989 TFLOP/s
+
+== part 4
+70B in FP16 is 140 GB, so it needs 2 GPUs of 80 GB
+first-word wait (TTFT) 0.56 s | per prompt token 0.14 ms
+per answer token (TPOT) 20.9 ms = 47.9 tokens/s = about 35.9 words/s at 0.75 words per token
+one answer token costs 149x one prompt token
+if only FLOPs mattered, 500 answer tokens would take 70 ms; here they take 10.4 s
+
+== part 5
+model   GPUs   TTFT       TPOT      ratio
+8B        1    0.128 s     4.8 ms   149x
+70B       2    0.560 s    20.9 ms   149x
+405B     11    0.589 s    22.0 ms   149x
+share of peak speed reached   ratio
+                        30%   89x
+                        50%   148x
+                        70%   207x
+                       100%   295x
+
+== part 6
+8 shared key/value heads (Llama-style): cache 1.3 GB = 0.9% of the weights, step 21.1 ms, 1.06 FLOP/byte
+64 key/value heads (no sharing): cache 10.5 GB = 7.5% of the weights, step 22.5 ms, 1.00 FLOP/byte
+batching, 4,000 tokens of context each, 8 shared key/value heads
+memory left after the weights: 20 GB, room for 15 users
+users   FLOP/byte   ms per step   tokens/s in total   cache GB   fits
+    1         1.1          21.1                  47        1.3   yes
+    8         8.0          22.5                 356       10.5   yes
+   64        43.0          33.4               1,915       83.9   no
+  256        81.0          71.0               3,607      335.5   no
+
+== part 7
+    0 hidden tokens -> first visible word after   0.56 s (0.0 s of it hidden)
+  500 hidden tokens -> first visible word after  11.01 s (10.4 s of it hidden)
+1,500 hidden tokens -> first visible word after  31.90 s (31.3 s of it hidden)
+5,000 hidden tokens -> first visible word after 105.04 s (104.5 s of it hidden)

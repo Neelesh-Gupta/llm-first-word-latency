@@ -1,0 +1,27 @@
+-- formulas against brute-force counting
+ok   attention, masked half computed, N=50: got 4.8e+05, expected 4.8e+05 (within 1e-07%)
+ok   attention, masked half skipped, N=50: got 2.4e+05, expected 2.448e+05 (within 2.5%)
+ok   attention, masked half computed, N=200: got 7.68e+06, expected 7.68e+06 (within 1e-07%)
+ok   attention, masked half skipped, N=200: got 3.84e+06, expected 3.859e+06 (within 2.5%)
+ok   linear layers, 40 tokens through a 16 x 16 weight: got 2.048e+04, expected 2.048e+04 (within 1e-07%)
+ok   KV cache bytes for 7 tokens: got 672, expected 672 (within 1e-07%)
+-- results against the numbers printed in the post
+ok   first-word wait, s: got 0.56, expected 0.56 (within 1%)
+ok   per prompt token, ms: got 0.14, expected 0.14 (within 1%)
+ok   per answer token, ms: got 20.9, expected 21 (within 1%)
+ok   answer tokens per second: got 47.86, expected 48 (within 1%)
+ok   ratio: got 149.3, expected 150 (within 1%)
+ok   ridge point, FLOP/byte: got 295.2, expected 295 (within 1%)
+ok   attention FLOPs: got 2.097e+13, expected 2.1e+13 (within 1%)
+ok   linear FLOPs: got 5.6e+14, expected 5.6e+14 (within 1%)
+ok   crossover, tokens: got 1.068e+05, expected 1.07e+05 (within 1%)
+ok   crossover with masked half, tokens: got 5.341e+04, expected 5.3e+04 (within 1%)
+ok   1,500 hidden tokens, s: got 31.34, expected 31 (within 2%)
+-- break a formula on purpose: these checks must notice
+ok   one FLOP per weight, not two: caught by 5 checks
+ok   attention twice too big: caught by 5 checks
+ok   KV cache counts keys only: caught by 1 checks
+ok   bandwidth 10% too high: caught by 5 checks
+ok   sparse peak speed used: caught by 1 checks
+
+all checks passed
